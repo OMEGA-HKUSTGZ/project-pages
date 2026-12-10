@@ -328,6 +328,59 @@
     });
   }
 
+  /* ================= Award photos: a swipeable slider ================= */
+  const carousel = document.querySelector('.nemo-carousel');
+  if (carousel) {
+    const track = carousel.querySelector('.nemo-track');
+    const slides = [...track.children];
+    const [prev, next] = carousel.querySelectorAll('.nemo-carousel-btn');
+    const count = carousel.querySelector('.nemo-carousel-count');
+    const dots = slides.map((slide, i) => {
+      const li = document.createElement('li');
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Photo ${i + 1} of ${slides.length}`);
+      dot.addEventListener('click', () => go(i));
+      li.append(dot);
+      carousel.querySelector('.nemo-dots').append(li);
+      return dot;
+    });
+    let current = -1;
+    const go = (i) => {
+      const target = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[target].offsetLeft - track.offsetLeft });
+    };
+    const update = () => {
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      let i = atEnd ? slides.length - 1 : 0;
+      if (!atEnd) {
+        let best = Infinity;
+        slides.forEach((slide, k) => {
+          const d = Math.abs(slide.offsetLeft - track.offsetLeft - track.scrollLeft);
+          if (d < best) (best = d), (i = k);
+        });
+      }
+      if (i === current) return;
+      current = i;
+      slides.forEach((slide, k) => slide.classList.toggle('is-current', k === i));
+      dots.forEach((dot, k) => dot.setAttribute('aria-current', String(k === i)));
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    };
+    prev.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(current + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   /* ================= Only one clip plays at a time ================= */
   const clips = [...document.querySelectorAll('main video')];
   clips.forEach((clip) =>
