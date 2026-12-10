@@ -27,9 +27,10 @@ Everything on the page comes from material the team can show in public. Keep thi
 | Text | Written from what the current Nemo demo and the promotional film show. The limits follow the Nemo repository README. To be confirmed by the two project leads. |
 | Hero console (SVG drawn by `assets/js/nemo-page.js`) | Made for this page: it explains Nemo's flow (sentence → history → route → rehearsal → report) and shows no result. The building, route and three defects are illustrative. Add `?nm-t=<ms>` to the page address to freeze it at a moment. |
 | Team, affiliations | Given by the team. |
-| Paper link, BibTeX | arXiv:2603.20148, BibTeX as arXiv exports it. |
+| Paper link | arXiv:2603.20148. |
+| BibTeX | Four entries as arXiv exports them: 2603.20148, 2603.20143 (withdrawn on arXiv in May 2026; kept at the team's request), 2507.06564 (SkyVLN) and 2605.21131 (UniT). |
 | Award & news text | The three reports linked in the section: 广州市发展和改革委员会 (WeChat, 22 Sep and 1 Dec 2026) and 广州台 花城+ (29 Nov 2026). The award citation is the line on the award screen (photo `award-ceremony.jpg`); the English is our translation. |
-| `award-*.jpg` | Photos from the team, December 2026: resized (1600 px wide, the team photo 900 px) and stripped of metadata. Photographer and permission: to fill in. |
+| `award-*.jpg` | Photos from the team, December 2026: cropped to 3:2 (the team photo around the people and flag), resized to 1500 × 1000 and stripped of metadata. Photographer and permission: to fill in. |
 
 ### Adding a news report
 
