@@ -27,7 +27,15 @@ Everything on the page comes from material the team can show in public. Keep thi
 | Text | Written from what the current Nemo demo and the promotional film show. The limits follow the Nemo repository README. To be confirmed by the two project leads. |
 | Hero console (SVG drawn by `assets/js/nemo-page.js`) | Made for this page: it explains Nemo's flow (sentence → history → route → rehearsal → report) and shows no result. The building, route and three defects are illustrative. Add `?nm-t=<ms>` to the page address to freeze it at a moment. |
 | Team, affiliations | Given by the team. |
-| Paper links, BibTeX | arXiv:2603.20148 ("Paper") and arXiv:2603.20143 ("FacadeFixer paper", withdrawn on arXiv in May 2026; added at the team's request). BibTeX as arXiv exports it. |
+| Paper link, BibTeX | arXiv:2603.20148, BibTeX as arXiv exports it. |
+| Award & news text | The three reports linked in the section: 广州市发展和改革委员会 (WeChat, 22 Sep and 1 Dec 2026) and 广州台 花城+ (29 Nov 2026). The award citation is the line on the award screen (photo `award-ceremony.jpg`); the English is our translation. |
+| `award-*.jpg` | Photos from the team, December 2026: resized (1600 px wide, the team photo 900 px) and stripped of metadata. Photographer and permission: to fill in. |
+
+### Adding a news report
+
+Add an `<li>` at the top of `<ul class="nemo-news">` in `index.html`: the headline as a link in
+its own language (`lang="zh"` for Chinese), then outlet · date · one line on what it reports.
+Record it in the table above.
 | `nemo-film.mp4`, `nemo-film-poster.jpg` | The team's promotional film (see below), re-encoded. Poster: frame at 0:04. |
 | `case-*.mp4`, `case-*-poster.jpg` | Cut from the same film (see below). |
 | `teaser.jpg` (link preview) | Frame at 1:35 of the film, cropped to 1200 × 630. |
