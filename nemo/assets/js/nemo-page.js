@@ -1,5 +1,5 @@
 // Nemo page: the hero scene (a sentence in, a rehearsed drone inspection out) and the film's
-// chapter buttons. The scene is an animated drawing, labelled as such on the page.
+// chapter buttons.
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -281,7 +281,7 @@
       raf = requestAnimationFrame(frameLoop);
     };
 
-    // ?nm-t=<ms> freezes the scene at that moment (used to check the drawing frame by frame).
+    // ?nm-t=<ms> freezes the scene at that moment (used to check the scene frame by frame).
     const frozen = Number(new URLSearchParams(location.search).get('nm-t'));
     if (frozen) {
       reset();

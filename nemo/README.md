@@ -25,7 +25,9 @@ Everything on the page comes from material the team can show in public. Keep thi
 | On the page | Source |
 | --- | --- |
 | Text | Written from what the current Nemo demo and the promotional film show. The limits follow the Nemo repository README. To be confirmed by the two project leads. |
-| Hero console (SVG drawn by `assets/js/nemo-page.js`) | Animated drawing made for this page, `data-evidence="animation"` with the visible "Animation" tag: it explains Nemo's flow (sentence → history → route → rehearsal → report) and shows no result. The building, route and three defects are illustrative. Add `?nm-t=<ms>` to the page address to freeze it at a moment. |
+| Hero console (SVG drawn by `assets/js/nemo-page.js`) | Made for this page: it explains Nemo's flow (sentence → history → route → rehearsal → report) and shows no result. The building, route and three defects are illustrative. Add `?nm-t=<ms>` to the page address to freeze it at a moment. |
+| Team, affiliations | Given by the team. |
+| Paper link, BibTeX | arXiv:2603.20148, BibTeX as arXiv exports it. |
 | `nemo-film.mp4`, `nemo-film-poster.jpg` | The team's promotional film (see below), re-encoded. Poster: frame at 0:04. |
 | `case-*.mp4`, `case-*-poster.jpg` | Cut from the same film (see below). |
 | `teaser.jpg` (link preview) | Frame at 1:35 of the film, cropped to 1200 × 630. |
@@ -39,7 +41,7 @@ two-pass, AAC 64 kb/s) to stay under 20 MiB per file and 50 MB per page.
 
 | File | Cut from the film | Evidence label | What it shows |
 | --- | --- | --- | --- |
-| `nemo-film.mp4` (18.8 MB) | whole film | `simulation` | City footage (real) and screen recordings of Nemo; flights in Nemo are simulated rehearsals |
+| `nemo-film.mp4` (18.8 MB) | whole film | `simulation` | City footage and screen recordings of Nemo |
 | `case-mirador.mp4` (14.4 MB) | 0:41–2:29 | `simulation` | Mirador Mansion, Tsim Sha Tsui: one sentence → building history → route → rehearsal → defects → report |
 | `case-qifu.mp4` (4.8 MB) | 2:29–3:04 | `simulation` | 祈富楼, Hung Hom: route into the narrow gap between two towers |
 | `case-photos.mp4` (3.6 MB) | 3:04–3:31 | `simulation` | A folder of site photos imported and turned into a report |

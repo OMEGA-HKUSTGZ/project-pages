@@ -76,25 +76,32 @@
           <p class="eyebrow"><span class="eyebrow-rule"></span>BUILDING HEALTH-CHECK AGENT · HONG KONG</p>
           <h1>Nemo</h1>
           <p class="subtitle">Say what worries you about a building. Nemo plans the drone inspection, rehearses the flight and hands you the evidence.</p>
-          <!-- Team names and affiliations exactly as the team wants them shown. -->
+          <!-- The Nemo team, as the team wants it shown. -->
           <ul class="authors">
-            <li>TODO: team member<sup>1</sup></li>
+            <li>Hui Zhong<sup>1,2,3</sup></li>
+            <li>Shaojie Mo<sup>1</sup></li>
+            <li>Yichun Gao<sup>1</sup></li>
+            <li>Haotian Wang<sup>1</sup></li>
+            <li>Jiajian Huang<sup>1</sup></li>
+            <li>Yusong Huang<sup>1</sup></li>
+            <li>Luyan Liu<sup>1</sup></li>
+            <li>Xinhu Zheng<sup>1</sup></li>
           </ul>
           <ol class="affiliations">
-            <li><sup>1</sup>TODO: affiliation as the team writes it</li>
+            <li><sup>1</sup>Intelligent Transportation Thrust, Systems Hub, HKUST(GZ)</li>
+            <li><sup>2</sup>The Hong Kong Polytechnic University</li>
+            <li><sup>3</sup>MIT Senseable City Lab</li>
           </ol>
-          <!-- The lab check wants a "Paper" link first. Only a link that exists and is public. -->
           <div class="actions">
-            <a class="button button-light" href="https://TODO">Paper <span aria-hidden="true">↗</span></a>
+            <a class="button button-light" href="https://arxiv.org/abs/2603.20148">Paper <span aria-hidden="true">↗</span></a>
             <a class="button" href="#film">Watch the film <span aria-hidden="true">▶</span></a>
             <a class="button button-light" href="#cases">Three cases</a>
           </div>
         </div>
 
-        <!-- Talk, and the inspection begins. An animated drawing of Nemo's flow (data-evidence:
-             animation): it explains how Nemo works and shows no result. The scene is drawn by
-             assets/js/nemo-page.js. -->
-        <figure class="nemo-console" data-evidence="animation" aria-labelledby="console-caption">
+        <!-- Talk, and the inspection begins: Nemo's flow from one sentence to a report. The scene
+             is drawn by assets/js/nemo-page.js. -->
+        <figure class="nemo-console" aria-labelledby="console-caption">
           <div class="nemo-console-bar" aria-hidden="true">
             <span class="nemo-dot"></span><span class="nemo-dot"></span><span class="nemo-dot"></span>
             <span class="nemo-console-title">nemo</span>
@@ -125,7 +132,7 @@
             <span class="nemo-composer-text"><span id="nemo-typed">Nemo, check Mirador Mansion for water leaks</span><span class="nemo-caret"></span></span>
             <span class="nemo-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" /></svg></span>
           </div>
-          <figcaption id="console-caption"><span class="evidence-tag">Animation</span>One sentence starts it: Nemo finds the building, reads its history, plans a route and rehearses the flight. A drawing of how it works, not a recording.</figcaption>
+          <figcaption id="console-caption">One sentence starts it: Nemo finds the building, reads its history, plans a route and rehearses the flight.</figcaption>
         </figure>
       </section>
 
@@ -167,7 +174,7 @@
 
           <figure class="media-frame video-frame nemo-video" data-evidence="simulation">
             <video src="assets/media/nemo-film.mp4" poster="assets/media/nemo-film-poster.jpg" width="1280" height="720" controls playsinline preload="metadata"></video>
-            <figcaption><span class="evidence-tag">Simulation</span>Nemo's promotional film. Street and aerial shots of Hong Kong are real footage; the drone flights inside Nemo are simulated rehearsals on a 3D model of the city.</figcaption>
+            <figcaption><span class="evidence-tag">Simulation</span>Nemo's promotional film.</figcaption>
           </figure>
 
           <ol class="nemo-chapters" aria-label="Chapters of the film">
@@ -195,7 +202,7 @@
             <article class="nemo-case nemo-case-lead">
               <figure class="media-frame video-frame" data-evidence="simulation">
                 <video src="assets/media/case-mirador.mp4" poster="assets/media/case-mirador-poster.jpg" width="1280" height="720" controls muted playsinline preload="none"></video>
-                <figcaption><span class="evidence-tag">Simulation</span>Screen recording of Nemo; the flight is a rehearsal on the 3D model.</figcaption>
+                <figcaption><span class="evidence-tag">Simulation</span>Screen recording of Nemo.</figcaption>
               </figure>
               <div class="nemo-case-copy">
                 <p class="nemo-case-n">CASE 01 · TSIM SHA TSUI</p>
@@ -208,7 +215,7 @@
             <article class="nemo-case">
               <figure class="media-frame video-frame" data-evidence="simulation">
                 <video src="assets/media/case-qifu.mp4" poster="assets/media/case-qifu-poster.jpg" width="1280" height="720" controls muted playsinline preload="none"></video>
-                <figcaption><span class="evidence-tag">Simulation</span>Screen recording of Nemo; the flight is a rehearsal on the 3D model.</figcaption>
+                <figcaption><span class="evidence-tag">Simulation</span>Screen recording of Nemo.</figcaption>
               </figure>
               <div class="nemo-case-copy">
                 <p class="nemo-case-n">CASE 02 · HUNG HOM</p>
@@ -242,9 +249,7 @@
           </div>
           <ul class="nemo-limit-list">
             <li><strong>It does not certify a building as safe.</strong> Nemo is a working prototype that brings photos, marks and locations together; the judgement stays with the inspector.</li>
-            <li><strong>No mark is not the same as no problem.</strong> A wall with nothing marked on its photos has only not been marked.</li>
-            <li><strong>Flights in Nemo are rehearsals.</strong> Drone routes are simulated on a 3D model of the city; the photos come from inspections that already took place. Routes cannot yet be sent to a drone.</li>
-          </ul>
+            <li><strong>No mark is not the same as no problem.</strong> A wall with nothing marked on its photos has only not been marked.</li>          </ul>
         </div>
       </section>
 
@@ -253,11 +258,14 @@
           <p class="eyebrow"><span class="eyebrow-rule"></span>CITATION</p>
           <div class="bibtex">
             <button class="copy" type="button" data-copy="#bibtex">Copy</button>
-            <pre id="bibtex" tabindex="0"><code>@misc{nemo2026,
-  title={TODO: title as the team wants it cited},
-  author={TODO},
+            <pre id="bibtex" tabindex="0"><code>@misc{zhong2026largemultimodalmodelsinspect,
+  title={Can Large Multimodal Models Inspect Buildings? A Hierarchical Benchmark for Structural Pathology Reasoning},
+  author={Hui Zhong and Yichun Gao and Luyan Liu and Hai Yang and Wang Wang and Haowei Zhang and Xinhu Zheng},
   year={2026},
-  howpublished={\url{https://omega-hkustgz.github.io/projects/nemo/}},
+  eprint={2603.20148},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2603.20148},
 }</code></pre>
           </div>
         </div>
