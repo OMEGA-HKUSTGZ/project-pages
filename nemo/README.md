@@ -38,22 +38,24 @@ Add an `<li>` at the top of `<ul class="nemo-news">` in `index.html`: the headli
 its own language (`lang="zh"` for Chinese), then outlet · date · one line on what it reports.
 Record it in the table above.
 | `nemo-film.mp4`, `nemo-film-poster.jpg` | The team's promotional film (see below), re-encoded. Poster: frame at 0:04. |
-| `case-*.mp4`, `case-*-poster.jpg` | Cut from the same film (see below). |
+| `case-*.mp4`, `case-*-poster.jpg` | Three individual demo edits. Each poster is a frame from its corresponding clip. |
 | `teaser.jpg` (link preview) | Frame at 1:35 of the film, cropped to 1200 × 630. |
 
 ### Videos
 
-All clips come from one source file: the team's promotional film `1209(1).mp4` (3:41,
-1920 × 1080, 9 Dec 2026), kept outside the repository. Chinese and English subtitles are burned
-into the picture, so no separate caption file is needed. Re-encoded with ffmpeg (H.264, 1280 × 720,
-two-pass, AAC 64 kb/s) to stay under 20 MiB per file and 50 MB per page.
+The main film comes from the team's `1209(1).mp4` (3:41, 1920 × 1080, 9 Dec 2026).
+The web version uses H.264 at 1280 × 720 with AAC audio and embedded Chinese and English subtitles.
 
-| File | Cut from the film | Evidence label | What it shows |
+The three case videos use the separate edits listed below. All retain their full duration,
+1920 × 1080 resolution, 30 fps and original AAC streams. The first two use two-pass H.264
+encoding. The third uses the original H.264 stream. Each MP4 is optimized for progressive playback.
+
+| File | Source and poster time | Evidence label | What it shows |
 | --- | --- | --- | --- |
 | `nemo-film.mp4` (18.8 MB) | whole film | `real-world` | Introduction video: city footage and screen recordings of Nemo |
-| `case-mirador.mp4` (14.4 MB) | 0:41–2:29 | `real-world` | Mirador Mansion, Tsim Sha Tsui: one sentence → building history → route → rehearsal → defects → report |
-| `case-qifu.mp4` (4.8 MB) | 2:29–3:04 | `real-world` | 祈富楼, Hung Hom: route into the narrow gap between two towers |
-| `case-photos.mp4` (3.6 MB) | 3:04–3:31 | `real-world` | A folder of site photos imported and turned into a report |
+| `case-mirador.mp4` (13.3 MB) | `美丽都大厦剪辑版.mp4`, 8.4 s | `real-world` | Mirador Mansion, Tsim Sha Tsui: one sentence → building history → route → rehearsal → defects → report |
+| `case-qifu.mp4` (11.4 MB) | `祈富楼剪辑版.mp4`, 15.5 s | `real-world` | 祈富楼, Hung Hom: route into the narrow gap between two towers |
+| `case-photos.mp4` (3.5 MB) | `上传照片生成报告剪辑版.mp4`, 11.6 s | `real-world` | A folder of site photos imported and turned into a report |
 
 Film chapters on the page (seconds into `nemo-film.mp4`): 51, 91, 109, 127, 149, 184.
 
@@ -63,5 +65,4 @@ Film chapters on the page (seconds into `nemo-film.mp4`): 51, 91, 109, 127, 149,
 | Photos and footage in the film | To fill in: where the city footage and the inspection photos come from, and who agreed to their public use |
 | Credit | To fill in |
 
-If the team makes dedicated case videos later, replace the three `case-*.mp4` files (same names)
-and update this table.
+When replacing a case video, keep the filename, refresh its poster and update the table above.
