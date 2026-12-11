@@ -14,13 +14,11 @@
   letter-spacing: -0.075em;
   line-height: 0.86;
   margin-left: -0.04em;
+  margin-bottom: 30px;
   background: linear-gradient(100deg, var(--brand) 10%, var(--rose) 55%, var(--coral) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-.nemo-hero .subtitle {
-  max-width: 600px;
 }
 
 /* The console: one sentence in, a rehearsed drone inspection out. Fixed dark colours with
@@ -35,13 +33,6 @@
     0 0 0 8px color-mix(in srgb, var(--paper) 70%, transparent);
   position: relative;
   overflow: hidden;
-}
-.nemo-console figcaption {
-  background: var(--paper);
-  color: var(--text);
-  font-size: 13.5px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--line);
 }
 .nemo-console-bar {
   display: flex;
@@ -336,71 +327,39 @@
 
 /* ---------- Overview ---------- */
 .nemo-intro {
-  padding-bottom: 80px;
   border-top: 1px solid var(--line);
-  padding-top: 56px;
+  padding-block: 56px 68px;
 }
 .nemo-intro-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 80px;
-  align-items: start;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  column-gap: clamp(32px, 4vw, 60px);
 }
-.nemo-lede-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85em;
-}
-.nemo-lede {
-  margin: 0;
-  font: 500 clamp(24px, 2.4vw, 32px)/1.35 var(--heading);
-  letter-spacing: -0.03em;
-  color: var(--ink);
+.nemo-summary h2 {
+  max-width: 20ch;
+  color: var(--brand);
   text-wrap: balance;
 }
-.nemo-lede-lead {
-  color: var(--brand);
-  font-weight: 600;
-}
-.nemo-aka {
+.nemo-lede {
+  margin: 18px 0 0;
+  max-width: 52ch;
+  font-size: clamp(17px, 1.45vw, 19px);
+  line-height: 1.6;
   color: var(--text);
-  font-weight: 450;
-}
-.nemo-scenario {
-  border-left: 2px solid var(--brand);
-  padding-left: 28px;
-}
-.nemo-scenario-label {
-  font: 600 12px/1.6 var(--heading);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--brand);
-  margin-bottom: 12px;
-}
-.nemo-scenario p:not(.nemo-scenario-label) {
-  margin: 0;
-  color: var(--text);
-  font-size: 17px;
-  line-height: 1.7;
-}
-.nemo-scenario p:not(.nemo-scenario-label) + p {
-  margin-top: 1.05em;
-}
-.nemo-scenario .nemo-dialog + p {
-  margin-top: 1.55em;
+  text-wrap: pretty;
 }
 .nemo-dialog {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-bottom: 26px;
 }
 .nemo-bubble {
   max-width: 92%;
-  margin: 0;
-  padding: 10px 14px;
-  border-radius: 8px;
+  padding: 11px 16px;
   font-size: 15.5px;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 .nemo-bubble-who {
   display: block;
@@ -411,6 +370,7 @@
 }
 .nemo-bubble-user {
   align-self: flex-start;
+  border-radius: 12px 12px 12px 2px;
   background: var(--accent-soft);
   color: var(--ink);
 }
@@ -419,134 +379,52 @@
 }
 .nemo-bubble-nemo {
   align-self: flex-end;
+  border-radius: 12px 12px 2px 12px;
   background: var(--brand);
   color: var(--paper);
 }
 .nemo-bubble-nemo .nemo-bubble-who {
-  color: var(--paper);
-  opacity: 0.78;
+  opacity: 0.85;
 }
-.nemo-flow {
-  position: relative;
+.nemo-scenario {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(32px, 4vw, 60px);
+}
+.nemo-scenario .eyebrow {
+  text-transform: uppercase;
+}
+.nemo-inspection-steps {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  list-style: none;
+  row-gap: 18px;
+  margin: 0;
   padding: 0;
-  margin: 56px 0 0;
-  counter-reset: flow;
+  list-style: none;
 }
-.nemo-flow li {
-  position: relative;
-  padding: 18px 16px 0 0;
-  border-top: 2px solid var(--line);
-  font: 550 16px/1.3 var(--heading);
+.nemo-inspection-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+.nemo-inspection-steps svg {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nemo-inspection-steps p {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.nemo-inspection-steps strong {
   color: var(--ink);
-}
-.nemo-flow li::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: 0;
-  z-index: 1;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--canvas);
-  border: 2px solid var(--brand);
-  transform-origin: center;
-}
-.nemo-flow-n {
-  display: block;
-  font: 600 11.5px var(--heading);
-  letter-spacing: 0.15em;
-  color: var(--brand);
-  margin-bottom: 6px;
-  transform-origin: left center;
-}
-.nemo-flow-label {
-  display: inline-block;
-  transform-origin: left center;
-}
-.nemo-flow.is-animated::after {
-  content: '';
-  position: absolute;
-  left: var(--flow-x, 0px);
-  top: var(--flow-y, -6px);
-  z-index: 2;
-  width: 10px;
-  height: 10px;
-  border: 2px solid var(--coral);
-  border-radius: 50%;
-  background: var(--coral);
-  pointer-events: none;
-  transform-origin: center;
-  transition: left 1.7s linear, top 1.7s linear;
-}
-.nemo-flow.is-animated.is-jump::after {
-  transition: none;
-}
-.nemo-flow.is-animated.is-pop::after,
-.nemo-flow li.is-on::before {
-  animation: nemo-flow-pop 0.8s ease;
-}
-.nemo-flow li.is-on .nemo-flow-label {
-  animation: nemo-flow-sweep 0.8s ease;
-}
-.nemo-flow li.is-on .nemo-flow-n {
-  animation: nemo-flow-sweep-n 0.8s ease;
-}
-@keyframes nemo-flow-pop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.35); }
-  100% { transform: scale(1); }
-}
-@keyframes nemo-flow-sweep {
-  0% {
-    background-image: linear-gradient(105deg, var(--ink) 0 38%, var(--coral) 50%, var(--ink) 62% 100%);
-    background-size: 220% 100%;
-    background-position: 120% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transform: scale(1);
-  }
-  40% {
-    color: transparent;
-    transform: scale(1.06);
-  }
-  100% {
-    background-image: linear-gradient(105deg, var(--ink) 0 38%, var(--coral) 50%, var(--ink) 62% 100%);
-    background-size: 220% 100%;
-    background-position: -20% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transform: scale(1);
-  }
-}
-@keyframes nemo-flow-sweep-n {
-  0% {
-    background-image: linear-gradient(105deg, var(--brand) 0 38%, var(--coral) 50%, var(--brand) 62% 100%);
-    background-size: 220% 100%;
-    background-position: 120% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transform: scale(1);
-  }
-  40% {
-    color: transparent;
-    transform: scale(1.06);
-  }
-  100% {
-    background-image: linear-gradient(105deg, var(--brand) 0 38%, var(--coral) 50%, var(--brand) 62% 100%);
-    background-size: 220% 100%;
-    background-position: -20% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    transform: scale(1);
-  }
+  font-weight: 650;
 }
 
 /* ---------- The film: a dark band so the picture sits in a cinema ---------- */
@@ -625,6 +503,43 @@ video {
 }
 
 /* ---------- Cases ---------- */
+.nemo-cases-heading {
+  align-items: center;
+}
+.nemo-cases-heading h2 {
+  text-wrap: balance;
+}
+@media (min-width: 1001px) {
+  .nemo-cases-heading h2 span {
+    display: block;
+  }
+}
+.nemo-case-highlights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: clamp(16px, 1.45vw, 18px);
+  line-height: 1.5;
+}
+.nemo-case-highlights li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 12px;
+  text-wrap: balance;
+}
+.nemo-case-highlights li + li {
+  margin-top: 10px;
+}
+.nemo-case-highlights li::before {
+  content: '';
+  width: 6px;
+  height: 11px;
+  margin: 0.25em 0 0 4px;
+  border: solid var(--brand);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
 .nemo-cases {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -657,6 +572,8 @@ video {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
 }
 .nemo-case-lead .media-frame {
+  display: flex;
+  align-items: center;
   border-bottom: 0;
   border-right: 1px solid var(--line);
 }
@@ -788,26 +705,25 @@ video {
     var(--canvas);
   border-top: 1px solid var(--line);
 }
-.nemo-award-quote {
+.nemo-award-summary {
   margin: 8px 0 40px;
   padding: 28px 32px;
   border-left: 3px solid var(--coral);
   background: var(--paper);
 }
-.nemo-award-quote p {
+.nemo-award-summary p:first-child {
   margin: 0 0 10px;
   font: 500 clamp(21px, 2.1vw, 28px)/1.3 var(--heading);
   letter-spacing: -0.02em;
   color: var(--ink);
   text-wrap: balance;
 }
-.nemo-award-quote footer {
-  font-size: 13.5px;
-  color: var(--text);
-}
-.nemo-award-quote footer span {
-  margin-left: 8px;
+.nemo-award-summary p[lang="zh"] {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
   color: var(--brand);
+  text-wrap: pretty;
 }
 .nemo-award-steps {
   display: grid;
@@ -848,13 +764,12 @@ video {
   text-transform: uppercase;
   color: var(--brand);
 }
-/* Photo slider: one photo at a time, swipe or use the arrows; the next one peeks in. */
+/* Centre each award photo after a swipe or a timed slide change. */
 .nemo-track {
   display: flex;
   gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding-bottom: 2px;
@@ -869,16 +784,11 @@ video {
 .nemo-photo {
   margin: 0;
   flex: 0 0 68%;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
   display: flex;
   flex-direction: column;
   background: var(--paper);
   border: 1px solid var(--line);
-  opacity: 0.55;
-  transition: opacity 0.35s;
-}
-.nemo-photo.is-current {
-  opacity: 1;
 }
 .nemo-photo img {
   display: block;
@@ -919,7 +829,7 @@ video {
   gap: 8px;
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 auto 0 0;
 }
 .nemo-dots button {
   width: 8px;
@@ -936,24 +846,13 @@ video {
   background: var(--coral);
 }
 .nemo-carousel-count {
-  margin-left: auto;
   font: 600 12.5px var(--heading);
   letter-spacing: 0.12em;
   color: var(--text);
 }
-.nemo-carousel-bar .nemo-carousel-btn {
-  order: 4;
-}
-.nemo-carousel-bar .nemo-carousel-btn:last-child {
-  order: 5;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nemo-track {
-    scroll-behavior: auto;
-  }
-}
 .nemo-photo figcaption {
   padding: 10px 14px;
+  text-align: center;
   font-size: 13px;
   color: var(--text);
   border-top: 1px solid var(--line);
@@ -1024,14 +923,9 @@ video {
     row-gap: 28px;
   }
   .nemo-hero,
-  .nemo-intro-grid,
   .nemo-limits {
     grid-template-columns: 1fr;
     gap: 40px;
-  }
-  .nemo-flow {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 28px;
   }
   .nemo-case-lead {
     grid-template-columns: 1fr;
@@ -1039,6 +933,20 @@ video {
   .nemo-case-lead .media-frame {
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 900px) {
+  .nemo-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 36px;
+  }
+  .nemo-summary h2,
+  .nemo-lede {
+    max-width: none;
+  }
+  .nemo-scenario {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 @media (max-width: 760px) {
@@ -1072,17 +980,31 @@ video {
     display: none;
   }
   .nemo-intro {
-    padding-top: 40px;
-    padding-bottom: 56px;
+    padding-block: 40px 48px;
   }
-  .nemo-scenario {
-    padding-left: 18px;
+  .nemo-intro .eyebrow {
+    margin-bottom: 16px;
   }
-  .nemo-scenario p:not(.nemo-scenario-label) {
-    font-size: 16px;
+  .nemo-lede {
+    margin-top: 14px;
   }
-  .nemo-flow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .nemo-dialog {
+    margin-bottom: 22px;
+  }
+  .nemo-bubble {
+    padding: 10px 14px;
+  }
+  .nemo-inspection-steps {
+    row-gap: 16px;
+  }
+  .nemo-inspection-steps li {
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  }
+  .nemo-inspection-steps svg {
+    width: 24px;
+    height: 24px;
   }
   .nemo-chapters {
     grid-template-columns: 1fr;
@@ -1100,8 +1022,11 @@ video {
     white-space: nowrap;
   }
   .nemo-cases {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+  }
+  .nemo-case-lead .nemo-case-tags {
+    flex-wrap: wrap;
   }
   .nemo-case-copy,
   .nemo-case-lead .nemo-case-copy {
@@ -1114,7 +1039,7 @@ video {
     font-size: 9.5px;
     letter-spacing: 0.12em;
   }
-  .nemo-award-quote {
+  .nemo-award-summary {
     padding: 20px 20px 20px 22px;
   }
   .nemo-award-steps {
@@ -1149,14 +1074,6 @@ video {
   }
   .nemo-case:hover {
     transform: none;
-  }
-  .nemo-flow.is-animated::after {
-    display: none;
-  }
-  .nemo-flow li.is-on::before,
-  .nemo-flow li.is-on .nemo-flow-n,
-  .nemo-flow li.is-on .nemo-flow-label {
-    animation: none;
   }
 }
 .nm-still *,
