@@ -346,15 +346,21 @@
   gap: 80px;
   align-items: start;
 }
+.nemo-lede-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85em;
+}
 .nemo-lede {
-  font: 500 clamp(24px, 2.4vw, 32px)/1.25 var(--heading);
+  margin: 0;
+  font: 500 clamp(24px, 2.4vw, 32px)/1.35 var(--heading);
   letter-spacing: -0.03em;
   color: var(--ink);
   text-wrap: balance;
 }
-.nemo-lede strong {
+.nemo-lede-lead {
   color: var(--brand);
-  font-weight: 650;
+  font-weight: 600;
 }
 .nemo-aka {
   color: var(--text);
@@ -371,15 +377,57 @@
   color: var(--brand);
   margin-bottom: 12px;
 }
-.nemo-scenario p + p {
-  margin-top: 16px;
-}
 .nemo-scenario p:not(.nemo-scenario-label) {
+  margin: 0;
   color: var(--text);
   font-size: 17px;
   line-height: 1.7;
 }
+.nemo-scenario p:not(.nemo-scenario-label) + p {
+  margin-top: 1.05em;
+}
+.nemo-scenario .nemo-dialog + p {
+  margin-top: 1.55em;
+}
+.nemo-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nemo-bubble {
+  max-width: 92%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.nemo-bubble-who {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 11px/1.4 var(--heading);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nemo-bubble-user {
+  align-self: flex-start;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.nemo-bubble-user .nemo-bubble-who {
+  color: var(--brand);
+}
+.nemo-bubble-nemo {
+  align-self: flex-end;
+  background: var(--brand);
+  color: var(--paper);
+}
+.nemo-bubble-nemo .nemo-bubble-who {
+  color: var(--paper);
+  opacity: 0.78;
+}
 .nemo-flow {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   list-style: none;
@@ -399,22 +447,106 @@
   position: absolute;
   top: -6px;
   left: 0;
+  z-index: 1;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--canvas);
   border: 2px solid var(--brand);
+  transform-origin: center;
 }
-.nemo-flow li:last-child::before {
-  background: var(--coral);
-  border-color: var(--coral);
-}
-.nemo-flow span {
+.nemo-flow-n {
   display: block;
   font: 600 11.5px var(--heading);
   letter-spacing: 0.15em;
   color: var(--brand);
   margin-bottom: 6px;
+  transform-origin: left center;
+}
+.nemo-flow-label {
+  display: inline-block;
+  transform-origin: left center;
+}
+.nemo-flow.is-animated::after {
+  content: '';
+  position: absolute;
+  left: var(--flow-x, 0px);
+  top: var(--flow-y, -6px);
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--coral);
+  border-radius: 50%;
+  background: var(--coral);
+  pointer-events: none;
+  transform-origin: center;
+  transition: left 1.7s linear, top 1.7s linear;
+}
+.nemo-flow.is-animated.is-jump::after {
+  transition: none;
+}
+.nemo-flow.is-animated.is-pop::after,
+.nemo-flow li.is-on::before {
+  animation: nemo-flow-pop 0.8s ease;
+}
+.nemo-flow li.is-on .nemo-flow-label {
+  animation: nemo-flow-sweep 0.8s ease;
+}
+.nemo-flow li.is-on .nemo-flow-n {
+  animation: nemo-flow-sweep-n 0.8s ease;
+}
+@keyframes nemo-flow-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes nemo-flow-sweep {
+  0% {
+    background-image: linear-gradient(105deg, var(--ink) 0 38%, var(--coral) 50%, var(--ink) 62% 100%);
+    background-size: 220% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: scale(1);
+  }
+  40% {
+    color: transparent;
+    transform: scale(1.06);
+  }
+  100% {
+    background-image: linear-gradient(105deg, var(--ink) 0 38%, var(--coral) 50%, var(--ink) 62% 100%);
+    background-size: 220% 100%;
+    background-position: -20% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: scale(1);
+  }
+}
+@keyframes nemo-flow-sweep-n {
+  0% {
+    background-image: linear-gradient(105deg, var(--brand) 0 38%, var(--coral) 50%, var(--brand) 62% 100%);
+    background-size: 220% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: scale(1);
+  }
+  40% {
+    color: transparent;
+    transform: scale(1.06);
+  }
+  100% {
+    background-image: linear-gradient(105deg, var(--brand) 0 38%, var(--coral) 50%, var(--brand) 62% 100%);
+    background-size: 220% 100%;
+    background-position: -20% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: scale(1);
+  }
 }
 
 /* ---------- The film: a dark band so the picture sits in a cinema ---------- */
@@ -522,7 +654,7 @@ video {
 .nemo-case-lead {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
 }
 .nemo-case-lead .media-frame {
   border-bottom: 0;
@@ -530,7 +662,16 @@ video {
 }
 .nemo-case-lead .nemo-case-copy {
   align-self: center;
-  padding: 32px 36px;
+  padding: 32px 28px;
+}
+.nemo-case-lead .nemo-case-tags {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.nemo-case-lead .nemo-case-tags li {
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 6px 8px;
 }
 .nemo-case-lead h3 {
   font-size: clamp(24px, 2.2vw, 30px);
@@ -845,6 +986,36 @@ video {
   font-size: 14px;
   color: var(--text);
 }
+.nemo-page-note {
+  list-style: none;
+  margin: 28px auto 24px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nemo-page-note li {
+  position: relative;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.nemo-page-note li:nth-child(2) {
+  white-space: nowrap;
+}
+.nemo-page-note li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--coral);
+}
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 1000px) {
@@ -871,6 +1042,9 @@ video {
   }
 }
 @media (max-width: 760px) {
+  .nemo-page-note li:nth-child(2) {
+    white-space: normal;
+  }
   .nemo-hero {
     padding-block: 36px 44px;
   }
@@ -970,6 +1144,14 @@ video {
   }
   .nemo-case:hover {
     transform: none;
+  }
+  .nemo-flow.is-animated::after {
+    display: none;
+  }
+  .nemo-flow li.is-on::before,
+  .nemo-flow li.is-on .nemo-flow-n,
+  .nemo-flow li.is-on .nemo-flow-label {
+    animation: none;
   }
 }
 .nm-still *,

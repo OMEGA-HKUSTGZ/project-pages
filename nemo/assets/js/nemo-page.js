@@ -85,9 +85,9 @@
 
     // ---------- defects (on the wall, revealed by the scan) ----------
     const defects = [
-      { face: onB, u: 2.8, z: 7.7, name: 'Crack', side: 1 },
-      { face: onB, u: 1.0, z: 3.3, name: 'Water stain', side: 1 },
-      { face: onA, u: 1.6, z: 5.2, name: 'Spalling', side: -1 },
+      { face: onB, u: 2.8, z: 7.7, name: 'Water seepage', side: 1 },
+      { face: onB, u: 1.0, z: 3.3, name: 'Water seepage', side: 1 },
+      { face: onA, u: 1.6, z: 5.2, name: 'Water seepage', side: -1 },
     ].map((d) => {
       const g = el('g', { class: 'nm-defect' });
       const [x, y] = P(...d.face(d.u, d.z));
@@ -230,7 +230,7 @@
       fly(total, false);
       step(5);
       reply.classList.add('is-done');
-      say('Rehearsal done. 3 suspected defects, report ready.');
+      say('Rehearsal done. Suspected water seepage marked, report ready.');
       findings.forEach((li) => li.classList.add('is-on'));
     };
 
@@ -248,7 +248,7 @@
       } else typed.textContent = prompt;
       send.classList.toggle('is-pressed', t > T.type && t < T.type + 260);
 
-      if (t >= T.send && t < T.history) { step(0); say('Got it: Mirador Mansion, water leaks.'); }
+      if (t >= T.send && t < T.history) { step(0); say('Got it: Mirador Mansion, water seepage.'); }
       if (t >= T.history && t < T.route) { step(1); svg.classList.add('is-lit'); say('Reading the building’s past inspection photos…'); }
       if (t >= T.route && t < T.fly) {
         step(2);
@@ -268,7 +268,7 @@
       if (t >= T.report && t < T.hold) {
         step(4);
         reply.classList.add('is-done');
-        say('Rehearsal done. 3 suspected defects, report ready.');
+        say('Rehearsal done. Suspected water seepage marked, report ready.');
         findings.forEach((li, i) => li.classList.toggle('is-on', t > T.report + 250 + i * 220));
       }
       if (t >= T.hold) svg.classList.add('is-fading');
@@ -386,4 +386,71 @@
   clips.forEach((clip) =>
     clip.addEventListener('play', () => clips.forEach((other) => other !== clip && other.pause())),
   );
+
+  /* The coral dot travels from step to step. Sweep and bounce start when it lands. */
+  const flow = document.querySelector('.nemo-flow');
+  if (flow && !reduced) {
+    const steps = [...flow.querySelectorAll('li')];
+    let index = 0;
+    let traveling = false;
+    let hold = 0;
+    const dotOffset = (li) => {
+      const fr = flow.getBoundingClientRect();
+      const lr = li.getBoundingClientRect();
+      const borderTop = parseFloat(getComputedStyle(li).borderTopWidth) || 0;
+      const mark = getComputedStyle(li, '::before');
+      return {
+        x: lr.left - fr.left + (parseFloat(mark.left) || 0),
+        y: lr.top - fr.top + borderTop + (parseFloat(mark.top) || 0),
+      };
+    };
+    const celebrate = (i) => {
+      const li = steps[i];
+      steps.forEach((el) => el.classList.remove('is-on'));
+      flow.classList.remove('is-pop');
+      void flow.offsetWidth;
+      li.classList.add('is-on');
+      flow.classList.add('is-pop');
+      window.clearTimeout(hold);
+      hold = window.setTimeout(() => {
+        const next = (i + 1) % steps.length;
+        go(next, next === 0);
+      }, 1200);
+    };
+    const go = (i, jump) => {
+      index = i;
+      const { x, y } = dotOffset(steps[i]);
+      if (jump) {
+        traveling = false;
+        flow.classList.add('is-jump');
+        flow.style.setProperty('--flow-x', `${x}px`);
+        flow.style.setProperty('--flow-y', `${y}px`);
+        void flow.offsetWidth;
+        requestAnimationFrame(() => {
+          flow.classList.remove('is-jump');
+          celebrate(i);
+        });
+        return;
+      }
+      traveling = true;
+      flow.classList.remove('is-jump');
+      flow.style.setProperty('--flow-x', `${x}px`);
+      flow.style.setProperty('--flow-y', `${y}px`);
+    };
+    flow.addEventListener('transitionend', (event) => {
+      if (event.propertyName !== 'left' || !traveling) return;
+      traveling = false;
+      celebrate(index);
+    });
+    flow.classList.add('is-animated');
+    go(0, true);
+    window.addEventListener('resize', () => {
+      traveling = false;
+      flow.classList.add('is-jump');
+      const { x, y } = dotOffset(steps[index]);
+      flow.style.setProperty('--flow-x', `${x}px`);
+      flow.style.setProperty('--flow-y', `${y}px`);
+      requestAnimationFrame(() => flow.classList.remove('is-jump'));
+    });
+  }
 })();
