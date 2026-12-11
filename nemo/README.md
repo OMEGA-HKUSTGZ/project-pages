@@ -54,7 +54,7 @@ encoding. The third uses the original H.264 stream. Each MP4 is optimized for pr
 | --- | --- | --- | --- |
 | `nemo-film.mp4` (18.8 MB) | whole film | `real-world` | Introduction video: city footage and screen recordings of Nemo |
 | `case-mirador.mp4` (13.3 MB) | `美丽都大厦剪辑版.mp4`, 8.4 s | `real-world` | Mirador Mansion, Tsim Sha Tsui: one sentence → building history → route → rehearsal → defects → report |
-| `case-qifu.mp4` (11.4 MB) | `祈富楼剪辑版.mp4`, 15.5 s | `real-world` | Ki Fu Building (祈富楼), Hung Hom: route into the narrow gap between two towers |
+| `case-qifu.mp4` (11.4 MB) | `祈富楼剪辑版.mp4`, 15.5 s | `real-world` | Kei Fu Building (祈富楼), Hung Hom: route into the narrow gap between two towers |
 | `case-photos.mp4` (3.5 MB) | `上传照片生成报告剪辑版.mp4`, 11.6 s | `real-world` | A folder of site photos imported and turned into a report |
 
 Film chapters on the page (seconds into `nemo-film.mp4`): 53, 91, 109, 128, 149, 184.
