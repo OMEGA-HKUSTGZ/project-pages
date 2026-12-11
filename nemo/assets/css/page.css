@@ -573,7 +573,8 @@ video {
 }
 .nemo-case-lead .media-frame {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   border-bottom: 0;
   border-right: 1px solid var(--line);
 }
@@ -1079,4 +1080,15 @@ video {
 .nm-still *,
 .nm-still *::before {
   transition: none !important;
+}
+
+/* The dagger after the title points to "Formerly named FacadeFixer" under the affiliations. */
+.nemo-title-mark {
+  font-size: 0.28em;
+  vertical-align: super;
+  margin-left: 0.08em;
+  color: var(--color-muted, #8a7f78);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  font-weight: 400;
 }

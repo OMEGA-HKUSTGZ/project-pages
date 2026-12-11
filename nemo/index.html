@@ -21,7 +21,7 @@
     <script src="assets/js/omega-head.js?v=1"></script>
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/omega-page.css?v=2" />
-    <link rel="stylesheet" href="assets/css/page.css?v=27" />
+    <link rel="stylesheet" href="assets/css/page.css?v=29" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -74,7 +74,7 @@
       <section class="hero container nemo-hero">
         <div class="nemo-hero-copy">
           <p class="eyebrow"><span class="eyebrow-rule"></span>BUILDING INSPECTION AGENT</p>
-          <h1>Nemo</h1>
+          <h1>Nemo<sup class="nemo-title-mark">†</sup></h1>
           <a class="nemo-badge" href="#award">
             <svg class="nemo-laurel" viewBox="0 0 28 56" aria-hidden="true"><path d="M20,53 Q-1,32 15,4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="18.83" cy="46.61" rx="2.1" ry="4.6" transform="rotate(-76.56 18.83 46.61)"/><ellipse cx="13.51" cy="50.85" rx="2.1" ry="4.6" transform="rotate(-0.56 13.51 50.85)"/><ellipse cx="14.44" cy="40.18" rx="1.97" ry="4.32" transform="rotate(-64.5 14.44 40.18)"/><ellipse cx="8.72" cy="43.03" rx="1.97" ry="4.32" transform="rotate(11.5 8.72 43.03)"/><ellipse cx="11.8" cy="33.46" rx="1.85" ry="4.05" transform="rotate(-50.85 11.8 33.46)"/><ellipse cx="5.97" cy="34.79" rx="1.85" ry="4.05" transform="rotate(25.15 5.97 34.79)"/><ellipse cx="10.87" cy="26.34" rx="1.72" ry="3.77" transform="rotate(-36.95 10.87 26.34)"/><ellipse cx="5.3" cy="26.23" rx="1.72" ry="3.77" transform="rotate(39.05 5.3 26.23)"/><ellipse cx="11.69" cy="18.7" rx="1.6" ry="3.5" transform="rotate(-24.3 11.69 18.7)"/><ellipse cx="6.67" cy="17.47" rx="1.6" ry="3.5" transform="rotate(51.7 6.67 17.47)"/><ellipse cx="14.34" cy="10.51" rx="1.47" ry="3.22" transform="rotate(-13.75 14.34 10.51)"/><ellipse cx="10" cy="8.55" rx="1.47" ry="3.22" transform="rotate(62.25 10 8.55)"/><ellipse cx="15.6" cy="2.8" rx="1.9" ry="4" transform="rotate(25 15.6 2.8)"/></svg>
             <span class="nemo-badge-text"><span class="nemo-badge-kicker">Best Application Scenario Award · 2026</span><span class="nemo-badge-name">Guangxin Cup Super Agent Competition</span></span>
@@ -97,6 +97,7 @@
             <li><sup>3</sup>The Hong Kong Polytechnic University</li>
             <li><sup>4</sup>MIT Senseable City Lab</li>
             <li><sup>*</sup> Advisor and corresponding author</li>
+            <li><sup>†</sup> Formerly named FacadeFixer</li>
           </ol>
           <div class="actions">
             <a class="button button-light" href="https://arxiv.org/abs/2603.20148">Paper <span aria-hidden="true">↗</span></a>
@@ -211,8 +212,9 @@
             </p>
           </div>
 
-          <figure class="media-frame video-frame nemo-video">
+          <figure class="media-frame video-frame nemo-video" data-evidence="real-world">
             <video aria-label="Nemo introduction" src="assets/media/nemo-film.mp4" poster="assets/media/nemo-film-poster.jpg" width="1280" height="720" controls playsinline preload="metadata"></video>
+            <figcaption><span class="evidence-tag">Real-world</span> Introduction video.</figcaption>
           </figure>
 
           <ol class="nemo-chapters" aria-label="Chapters of the film">
@@ -239,8 +241,9 @@
 
           <div class="nemo-cases">
             <article class="nemo-case nemo-case-lead">
-              <figure class="media-frame video-frame">
+              <figure class="media-frame video-frame" data-evidence="real-world">
                 <video aria-label="Mirador Mansion inspection" src="assets/media/case-mirador.mp4" poster="assets/media/case-mirador-poster.jpg" width="1280" height="720" controls muted playsinline preload="none"></video>
+                <figcaption><span class="evidence-tag">Real-world</span> Product demo: a routine inspection of Mirador Mansion.</figcaption>
               </figure>
               <div class="nemo-case-copy">
                 <p class="nemo-case-n">01 · ROUTINE COMMERCIAL-BUILDING INSPECTION</p>
@@ -251,8 +254,9 @@
             </article>
 
             <article class="nemo-case">
-              <figure class="media-frame video-frame">
+              <figure class="media-frame video-frame" data-evidence="real-world">
                 <video aria-label="Inspection of a narrow gap between buildings" src="assets/media/case-qifu.mp4" poster="assets/media/case-qifu-poster.jpg" width="1280" height="720" controls muted playsinline preload="none"></video>
+                <figcaption><span class="evidence-tag">Real-world</span> Product demo: a route through a narrow gap between buildings.</figcaption>
               </figure>
               <div class="nemo-case-copy">
                 <p class="nemo-case-n">02 · URBAN-VILLAGE HANDSHAKE-BUILDING INSPECTION</p>
@@ -264,8 +268,9 @@
             </article>
 
             <article class="nemo-case">
-              <figure class="media-frame video-frame">
+              <figure class="media-frame video-frame" data-evidence="real-world">
                 <video aria-label="Generating a report from site photos" src="assets/media/case-photos.mp4" poster="assets/media/case-photos-poster.jpg" width="1280" height="720" controls muted playsinline preload="none"></video>
+                <figcaption><span class="evidence-tag">Real-world</span> Product demo: a report from photos the user already took.</figcaption>
               </figure>
               <div class="nemo-case-copy">
                 <p class="nemo-case-n">03 · SELF-COLLECTED RAW-DATA ANALYSIS</p>
@@ -298,7 +303,7 @@
           <ol class="nemo-award-steps">
             <li><span>Jun 2026</span>The competition opens; more than 300 teams enter.</li>
             <li><span>22 Sep 2026</span>The top 100 are announced; FacadeFixer is among them.</li>
-            <li><span>28–29 Nov 2026</span>The top-100 round in Guangzhou: live demos in front of the judges.</li>
+            <li><span>28–29 Nov 2026</span>The top-35 round in Guangzhou: live demos in front of the judges.</li>
             <li><span>1 Dec 2026</span>Awards at the industry matching conference, Guangzhou Knowledge City.</li>
           </ol>
 
@@ -341,7 +346,7 @@
             </li>
             <li>
               <a href="https://share.gztv.com/mediashare/#/articleDetail?id=1471241934716928" lang="zh">超级智能体大赛举行 展示科技新实力 <span aria-hidden="true">↗</span></a>
-              <p><span lang="zh">广州台 · 花城+</span> · 29 Nov 2026 · TV report on the top-100 round.</p>
+              <p><span lang="zh">广州台 · 花城+</span> · 29 Nov 2026 · TV report on the top-35 round.</p>
             </li>
             <li>
               <a href="https://mp.weixin.qq.com/s/3b-L5UPaHlXCgbRgclDs0A" lang="zh">百强就位！广州首届超级智能体大赛百强名单正式发布 <span aria-hidden="true">↗</span></a>
