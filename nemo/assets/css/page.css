@@ -1093,6 +1093,11 @@ video {
     align-items: baseline;
     gap: 12px;
     padding: 12px 14px;
+    text-wrap: balance;
+  }
+  .nemo-chapter-n {
+    flex: 0 0 5.5em;
+    white-space: nowrap;
   }
   .nemo-cases {
     grid-template-columns: 1fr;

@@ -30,7 +30,7 @@ Everything on the page comes from material the team can show in public. Keep thi
 | Paper link | arXiv:2603.20148. |
 | BibTeX | Four entries as arXiv exports them: 2603.20148, 2603.20143 (withdrawn on arXiv in May 2026; kept at the team's request), 2507.06564 (SkyVLN, as an IROS 2025 paper: accepted by IROS 2025 per its arXiv page) and 2605.21131 (UniT). |
 | Award & news text | The three reports linked in the section: 广州市发展和改革委员会 (WeChat, 22 Sep and 1 Dec 2026) and 广州台 花城+ (29 Nov 2026). The award citation is the line on the award screen (photo `award-ceremony.jpg`); the English is our translation. |
-| `award-*.jpg` | Photos from the team, December 2026: cropped to 3:2 (the team photo around the people and flag), resized to 1500 × 1000 and stripped of metadata. Photographer and permission: to fill in. |
+| `award-*.jpg` | Photos from the team, December 2026: cropped to 3:2 (the team photo around the people and flag), resized to 1500 × 1000 and stripped of metadata. Taken by team members themselves. |
 
 ### Adding a news report
 
@@ -57,7 +57,7 @@ encoding. The third uses the original H.264 stream. Each MP4 is optimized for pr
 | `case-qifu.mp4` (11.4 MB) | `祈富楼剪辑版.mp4`, 15.5 s | `real-world` | 祈富楼, Hung Hom: route into the narrow gap between two towers |
 | `case-photos.mp4` (3.5 MB) | `上传照片生成报告剪辑版.mp4`, 11.6 s | `real-world` | A folder of site photos imported and turned into a report |
 
-Film chapters on the page (seconds into `nemo-film.mp4`): 51, 91, 109, 127, 149, 184.
+Film chapters on the page (seconds into `nemo-film.mp4`): 53, 91, 109, 128, 149, 184.
 
 | Field | Value |
 | --- | --- |
