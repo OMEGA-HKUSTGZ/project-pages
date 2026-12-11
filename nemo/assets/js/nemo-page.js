@@ -1,4 +1,4 @@
-// Nemo page: hero scene, film chapters and competition photos.
+// Nemo page: hero scene and competition photos.
 (() => {
   'use strict';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -301,30 +301,6 @@
         cancelAnimationFrame(raf);
       }
     }).observe(scene);
-  }
-
-  /* ================= Film chapters ================= */
-  const video = document.querySelector('#film video');
-  const buttons = [...document.querySelectorAll('.nemo-chapters button[data-t]')];
-  if (video && buttons.length) {
-    const starts = buttons.map((button) => Number(button.dataset.t));
-    buttons.forEach((button, i) => {
-      button.addEventListener('click', () => {
-        video.currentTime = starts[i];
-        video.play().catch(() => {});
-      });
-    });
-    video.addEventListener('timeupdate', () => {
-      let current = -1;
-      starts.forEach((t, i) => {
-        if (video.currentTime >= t) current = i;
-      });
-      buttons.forEach((button, i) => {
-        button.classList.toggle('is-current', i === current);
-        if (i === current) button.setAttribute('aria-current', 'step');
-        else button.removeAttribute('aria-current');
-      });
-    });
   }
 
   /* ================= Award photo slideshow ================= */

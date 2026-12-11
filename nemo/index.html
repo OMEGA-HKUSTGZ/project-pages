@@ -7,21 +7,21 @@
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://omega-hkustgz.github.io/projects/nemo/" />
     <title>Nemo — OMEGA Lab</title>
-    <meta name="description" content="Nemo is a building inspection agent for cities: describe a building and a problem in one sentence, and it plans and rehearses a drone inspection and brings the evidence together in a report. A project of OMEGA Lab, HKUST(GZ)." />
+    <meta name="description" content="Nemo helps building inspectors plan a drone route in 3D and review suspected facade defects in a photo report. A project of OMEGA Lab, HKUST(GZ)." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OMEGA Lab" />
     <meta property="og:title" content="Nemo — OMEGA Lab" />
-    <meta property="og:description" content="Nemo is a building inspection agent for cities: describe a building and a problem in one sentence, and it plans and rehearses a drone inspection and brings the evidence together in a report. A project of OMEGA Lab, HKUST(GZ)." />
+    <meta property="og:description" content="Nemo helps building inspectors plan a drone route in 3D and review suspected facade defects in a photo report. A project of OMEGA Lab, HKUST(GZ)." />
     <meta property="og:url" content="https://omega-hkustgz.github.io/projects/nemo/" />
     <meta property="og:image" content="https://omega-hkustgz.github.io/projects/nemo/assets/media/teaser.jpg" />
-    <meta property="og:image:alt" content="Nemo on screen: a 3D view of a residential block with a planned drone route, beside the conversation that started the inspection." />
+    <meta property="og:image:alt" content="The Nemo inspection interface in the Mirador Mansion demonstration." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/brand/omega-mark.svg" type="image/svg+xml" />
     <!-- Before the styles: marks scripting on and applies the lab site's light/dark choice. -->
     <script src="assets/js/omega-head.js?v=1"></script>
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/omega-page.css?v=2" />
-    <link rel="stylesheet" href="assets/css/page.css?v=29" />
+    <link rel="stylesheet" href="assets/css/page.css?v=30" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -55,7 +55,7 @@
           <a href="../../join/">Join</a>
         </nav>
         <!-- The page is in English; this leads to the project on the lab site in Chinese. -->
-        <a class="lang-link" href="../../zh-CN/projects/#nemo" lang="zh-CN" hreflang="zh-CN" aria-label="中文版：OMEGA 课题组网站">中文</a>
+        <a class="lang-link" href="../../zh-CN/projects/#project-nemo" lang="zh-CN" hreflang="zh-CN" aria-label="OMEGA 课题组项目目录（中文）">中文</a>
       </div>
     </header>
 
@@ -63,18 +63,19 @@
       <div class="container crumbs-inner">
         <ol>
           <li><a href="../../">OMEGA Lab</a></li>
-          <li><a href="../../research/">Research</a></li>
+          <li><a href="../../projects/">Projects</a></li>
           <li aria-current="page">Nemo</li>
         </ol>
-        <a class="crumbs-back" href="../../research/"><span aria-hidden="true">←</span> Back to research</a>
+        <a class="crumbs-back" href="../../projects/"><span aria-hidden="true">←</span> Back to projects</a>
       </div>
     </nav>
 
     <main id="main">
-      <section class="hero container nemo-hero">
+      <section class="hero container nemo-hero" id="overview" aria-labelledby="nemo-title">
         <div class="nemo-hero-copy">
           <p class="eyebrow"><span class="eyebrow-rule"></span>BUILDING INSPECTION AGENT</p>
-          <h1>Nemo<sup class="nemo-title-mark">†</sup></h1>
+          <h1 id="nemo-title">Nemo</h1>
+          <p class="nemo-lede">Nemo (formerly FacadeFixer) helps building inspectors plan a drone route in 3D and review photos of suspected facade defects in a draft report.</p>
           <a class="nemo-badge" href="#award">
             <svg class="nemo-laurel" viewBox="0 0 28 56" aria-hidden="true"><path d="M20,53 Q-1,32 15,4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="18.83" cy="46.61" rx="2.1" ry="4.6" transform="rotate(-76.56 18.83 46.61)"/><ellipse cx="13.51" cy="50.85" rx="2.1" ry="4.6" transform="rotate(-0.56 13.51 50.85)"/><ellipse cx="14.44" cy="40.18" rx="1.97" ry="4.32" transform="rotate(-64.5 14.44 40.18)"/><ellipse cx="8.72" cy="43.03" rx="1.97" ry="4.32" transform="rotate(11.5 8.72 43.03)"/><ellipse cx="11.8" cy="33.46" rx="1.85" ry="4.05" transform="rotate(-50.85 11.8 33.46)"/><ellipse cx="5.97" cy="34.79" rx="1.85" ry="4.05" transform="rotate(25.15 5.97 34.79)"/><ellipse cx="10.87" cy="26.34" rx="1.72" ry="3.77" transform="rotate(-36.95 10.87 26.34)"/><ellipse cx="5.3" cy="26.23" rx="1.72" ry="3.77" transform="rotate(39.05 5.3 26.23)"/><ellipse cx="11.69" cy="18.7" rx="1.6" ry="3.5" transform="rotate(-24.3 11.69 18.7)"/><ellipse cx="6.67" cy="17.47" rx="1.6" ry="3.5" transform="rotate(51.7 6.67 17.47)"/><ellipse cx="14.34" cy="10.51" rx="1.47" ry="3.22" transform="rotate(-13.75 14.34 10.51)"/><ellipse cx="10" cy="8.55" rx="1.47" ry="3.22" transform="rotate(62.25 10 8.55)"/><ellipse cx="15.6" cy="2.8" rx="1.9" ry="4" transform="rotate(25 15.6 2.8)"/></svg>
             <span class="nemo-badge-text"><span class="nemo-badge-kicker">Best Application Scenario Award · 2026</span><span class="nemo-badge-name">Guangxin Cup Super Agent Competition</span></span>
@@ -97,18 +98,16 @@
             <li><sup>3</sup>The Hong Kong Polytechnic University</li>
             <li><sup>4</sup>MIT Senseable City Lab</li>
             <li><sup>*</sup> Advisor and corresponding author</li>
-            <li><sup>†</sup> Formerly named FacadeFixer</li>
           </ol>
           <div class="actions">
-            <a class="button button-light" href="https://arxiv.org/abs/2603.20148">Paper <span aria-hidden="true">↗</span></a>
-            <a class="button" href="#film">Demo <span aria-hidden="true">▶</span></a>
-            <a class="button button-light" href="#cases">Three functions</a>
+            <a class="button button-light" href="https://arxiv.org/abs/2603.20148">Paper · DefectBench benchmark <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#demos">Watch the demo <span aria-hidden="true">▶</span></a>
           </div>
         </div>
 
         <!-- Talk, and the inspection begins: Nemo's flow from one sentence to a report. The scene
              is drawn by assets/js/nemo-page.js. -->
-        <figure class="nemo-console" aria-label="Animation of Nemo planning and rehearsing a building inspection">
+        <figure class="nemo-console" data-evidence="animation">
           <div class="nemo-console-bar" aria-hidden="true">
             <span class="nemo-dot"></span><span class="nemo-dot"></span><span class="nemo-dot"></span>
             <span class="nemo-console-title">nemo</span>
@@ -139,151 +138,52 @@
             <span class="nemo-composer-text"><span id="nemo-typed">Nemo, check Mirador Mansion for water seepage</span><span class="nemo-caret"></span></span>
             <span class="nemo-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" /></svg></span>
           </div>
+          <figcaption><span class="evidence-tag">Animation</span> The building, route and seepage marks illustrate the inspection workflow.</figcaption>
         </figure>
       </section>
 
-      <section class="container nemo-intro" id="overview" aria-labelledby="overview-title">
-        <div class="nemo-intro-grid">
-          <div class="nemo-summary">
-            <p class="eyebrow"><span class="eyebrow-rule"></span>OVERVIEW</p>
-            <h2 id="overview-title">Nemo starts from a conversation</h2>
-            <p class="nemo-lede">Nemo is an AI agent that bridges the virtual and physical worlds of building inspection. Through natural conversation, it coordinates flight planning, on-site drone operations, 3D reconstruction and intelligent defect diagnosis.</p>
-          </div>
-          <div class="nemo-scenario">
-            <h3 class="eyebrow" id="seepage-title"><span class="eyebrow-rule"></span>How a seepage check runs</h3>
-            <div class="nemo-dialog" role="group" aria-label="Conversation">
-              <div class="nemo-bubble nemo-bubble-user"><span class="nemo-bubble-who">User</span>Help me inspect Mirador Mansion, and focus on water seepage.</div>
-              <div class="nemo-bubble nemo-bubble-nemo"><span class="nemo-bubble-who">Nemo</span>Understood. Water seepage at Mirador Mansion.</div>
-            </div>
-            <ol class="nemo-inspection-steps" aria-labelledby="seepage-title" role="list">
-              <li>
-                <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-                  <circle cx="5" cy="23" r="2.5" /><circle cx="23" cy="5" r="2.5" />
-                  <path d="M7.5 23H18a4.5 4.5 0 0 0 0-9h-8a4.5 4.5 0 0 1 0-9h10.5" />
-                </svg>
-                <p><strong>Route planning</strong> draws on Mirador Mansion’s inspection history to chart a drone route around the building.</p>
-              </li>
-              <li>
-                <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-                  <path d="M7 10a4.2 4.2 0 1 1 3-3M18 7a4.2 4.2 0 1 1 3 3M21 18a4.2 4.2 0 1 1-3 3M10 21a4.2 4.2 0 1 1-3-3" />
-                  <path d="M6 6l5 5M22 6l-5 5M22 22l-5-5M6 22l5-5" />
-                  <rect x="10.5" y="10" width="7" height="8" rx="2.5" />
-                </svg>
-                <p><strong>Flight simulation</strong> then rehearses the planned route in 3D to verify facade coverage and avoid flying over crowds.</p>
-              </li>
-              <li>
-                <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-                  <path d="M5 8h4l2-3h6l2 3h4a2.5 2.5 0 0 1 2.5 2.5v10A2.5 2.5 0 0 1 23 23H5a2.5 2.5 0 0 1-2.5-2.5v-10A2.5 2.5 0 0 1 5 8Z" />
-                  <circle cx="14" cy="15" r="4.5" /><path d="M21.5 11.5h.1" />
-                </svg>
-                <p><strong>On-site data collection</strong> follows the rehearsed route, capturing detailed images of each facade.</p>
-              </li>
-              <li>
-                <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-                  <path d="M14 2l10.5 6v12L14 26 3.5 20V8zM3.5 8 14 14l10.5-6M14 14v12" />
-                  <path d="M14 2v12" stroke-dasharray="2 3" opacity=".6" />
-                </svg>
-                <p><strong>3D reconstruction</strong> brings these images together, mapping suspected seepage onto the building’s digital model.</p>
-              </li>
-              <li>
-                <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-                  <path d="M15 25H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v4M16 3v6h6M8 10h4m-4 4h3" />
-                  <circle cx="18.5" cy="18.5" r="4.5" /><path d="m22 22 3.5 3.5" />
-                </svg>
-                <p><strong>Automated analysis</strong> turns these findings into a diagnostic report, organised by facade and floor, with estimated defect sizes and recommended actions.</p>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- The film, right under the introduction. Chinese and English subtitles are burned into
-           the picture, so it reads with the sound off. -->
-      <section class="section nemo-film" id="demos">
-        <div class="container" id="film">
-          <div class="section-heading nemo-film-heading">
-            <div>
-              <p class="eyebrow"><span class="eyebrow-rule"></span>INTRODUCTION</p>
-              <h2>Inspection becomes an easy conversation</h2>
-            </div>
-            <p>
-              End-to-end building inspections reimagined.<br />
-              No inspectors working at height, no tedious manual data processing.
-            </p>
-          </div>
-
-          <figure class="media-frame video-frame nemo-video" data-evidence="real-world">
-            <video aria-label="Nemo introduction" src="assets/media/nemo-film.mp4" poster="assets/media/nemo-film-poster.jpg" width="1280" height="720" controls playsinline preload="metadata"></video>
-            <figcaption><span class="evidence-tag">Real-world</span> Introduction video.</figcaption>
-          </figure>
-
-          <ol class="nemo-chapters" aria-label="Chapters of the film">
-            <li><button type="button" data-t="53"><span class="nemo-chapter-n">01 · 0:53</span>Plan a drone route using past inspections</button></li>
-            <li><button type="button" data-t="91"><span class="nemo-chapter-n">02 · 1:31</span>Rehearse the drone flight in 3D</button></li>
-            <li><button type="button" data-t="109"><span class="nemo-chapter-n">03 · 1:49</span>Detect facade cracks and water seepage</button></li>
-            <li><button type="button" data-t="128"><span class="nemo-chapter-n">04 · 2:08</span>Compare past and current reports</button></li>
-            <li><button type="button" data-t="149"><span class="nemo-chapter-n">05 · 2:29</span>Inspect buildings in complex environments</button></li>
-            <li><button type="button" data-t="184"><span class="nemo-chapter-n">06 · 3:04</span>Generate a report from your own data</button></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section section-tint" id="cases">
+      <section class="section nemo-demo" id="demos" aria-labelledby="mirador-title">
         <div class="container">
-          <p class="eyebrow"><span class="eyebrow-rule"></span>THREE FUNCTIONS</p>
-          <div class="section-heading nemo-cases-heading">
-            <h2>Three functions, <span>shown on real buildings</span></h2>
-            <ul class="nemo-case-highlights" role="list">
-              <li>Supports a wide range of complex inspection scenarios.</li>
-              <li>Analyses raw image data captured by users.</li>
-            </ul>
+          <div class="section-heading">
+            <h2 id="mirador-title">Checking Mirador Mansion for water seepage</h2>
+            <p>An inspector names the building and asks Nemo to look for seepage. The recording follows that request from a route rehearsal in a 3D model to a draft report with photos for the inspector to review.</p>
           </div>
+          <figure class="media-frame video-frame nemo-video" data-evidence="simulation">
+            <video aria-label="Mirador Mansion inspection demo" src="assets/media/case-mirador.mp4" poster="assets/media/case-mirador-poster.jpg" width="1280" height="720" controls muted playsinline preload="metadata">
+              <track kind="captions" srclang="en" label="English" src="assets/media/case-mirador.en.vtt" default />
+            </video>
+            <figcaption><span class="evidence-tag">Simulation</span> Nemo screen recording, 28 seconds. The drone follows a virtual route around the building. The final screen shows the inspection report.</figcaption>
+          </figure>
+        </div>
+      </section>
 
+      <section class="section section-tint" id="cases" aria-labelledby="cases-title">
+        <div class="container">
+          <h2 id="cases-title">Two more ways to use Nemo</h2>
           <div class="nemo-cases">
-            <article class="nemo-case nemo-case-lead">
-              <figure class="media-frame video-frame" data-evidence="real-world">
-                <video aria-label="Mirador Mansion inspection" src="assets/media/case-mirador.mp4" poster="assets/media/case-mirador-poster.jpg" width="1280" height="720" controls muted playsinline preload="none"></video>
-                <figcaption><span class="evidence-tag">Real-world</span> Product demo: a routine inspection of Mirador Mansion.</figcaption>
-              </figure>
-              <div class="nemo-case-copy">
-                <p class="nemo-case-n">01 · ROUTINE COMMERCIAL-BUILDING INSPECTION</p>
-                <h3>Comprehensive product feature set</h3>
-                <p>This function is a routine inspection of a commercial building, and it runs the whole chain. The example is Mirador Mansion, with the focus on water seepage. The conversation names the building and what to look for. Nemo reads the earlier inspections and plans the drone route in the digital model. The flight is rehearsed there, and the drone collects along that route. Nemo rebuilds the block in 3D and pins each suspected seepage mark to its wall. It examines the images and writes the diagnostic report by facade, ready to edit and print.</p>
-                <ul class="nemo-case-tags"><li>Conversation</li><li>Route planning</li><li>Flight rehearsal</li><li>Report</li></ul>
-              </div>
-            </article>
-
             <article class="nemo-case">
+              <h3>Build a report from existing photos</h3>
               <figure class="media-frame video-frame" data-evidence="real-world">
-                <video aria-label="Inspection of a narrow gap between buildings" src="assets/media/case-qifu.mp4" poster="assets/media/case-qifu-poster.jpg" width="1280" height="720" controls muted playsinline preload="none"></video>
-                <figcaption><span class="evidence-tag">Real-world</span> Product demo: a route through a narrow gap between buildings.</figcaption>
+                <video aria-label="Generate a report from site photos" src="assets/media/case-photos.mp4" poster="assets/media/case-photos-poster.jpg" width="1280" height="720" controls muted playsinline preload="none">
+                  <track kind="captions" srclang="en" label="English" src="assets/media/case-photos.en.vtt" default />
+                </video>
+                <figcaption><span class="evidence-tag">Real-world</span> Screen recording using site photos, 13 seconds. The user selects a folder of photos and opens the resulting report.</figcaption>
               </figure>
-              <div class="nemo-case-copy">
-                <p class="nemo-case-n">02 · URBAN-VILLAGE HANDSHAKE-BUILDING INSPECTION</p>
-                <h3>Facade inspection with limited building separation</h3>
-                <p>Limited building separation poses a significant challenge for facade inspections. At Kei Fu Building, the distance between neighbouring buildings narrows to just 2.15 metres. Conventional gondolas cannot operate within such confined spaces, while standard drone flight plans often leave the facing facades uninspected.</p>
-                <p>Taking advantage of the drone’s compact size and manoeuvrability, Nemo plans a multi-layered flight route through the space between buildings, maintaining a safe distance from both walls. By adapting the flight route to the surrounding geometry, Nemo increases inspection coverage from 27% to 61% compared with a conventional inspection plan.</p>
-                <ul class="nemo-case-tags"><li>Limited building separation</li><li>Layered flight paths</li><li>Improved coverage</li></ul>
-              </div>
             </article>
-
             <article class="nemo-case">
-              <figure class="media-frame video-frame" data-evidence="real-world">
-                <video aria-label="Generating a report from site photos" src="assets/media/case-photos.mp4" poster="assets/media/case-photos-poster.jpg" width="1280" height="720" controls muted playsinline preload="none"></video>
-                <figcaption><span class="evidence-tag">Real-world</span> Product demo: a report from photos the user already took.</figcaption>
+              <h3>Rehearse a route between buildings</h3>
+              <figure class="media-frame video-frame" data-evidence="simulation">
+                <video aria-label="Route simulation at Kei Fu Building" src="assets/media/case-qifu.mp4" poster="assets/media/case-qifu-poster.jpg" width="1280" height="720" controls muted playsinline preload="none">
+                  <track kind="captions" srclang="en" label="English" src="assets/media/case-qifu.en.vtt" default />
+                </video>
+                <figcaption><span class="evidence-tag">Simulation</span> Nemo screen recording, 31 seconds. A 3D view shows the proposed drone route through the narrow gap beside Kei Fu Building.</figcaption>
               </figure>
-              <div class="nemo-case-copy">
-                <p class="nemo-case-n">03 · SELF-COLLECTED RAW-DATA ANALYSIS</p>
-                <h3>Analyze raw image data captured by users</h3>
-                <p>Running from a new collection through to a report is one way in. This function is the other: raw photos or videos the user has already taken, with no new flight. The files stay as they were shot. The user does not extract frames, remove duplicates, or clean them first. Coordinates locate the building. Nemo then preprocesses the folder, detects the suspected defects, sets them out by facade, and drafts a report that can be edited and printed.</p>
-                <ul class="nemo-case-tags"><li>Raw photos &amp; videos</li><li>Automated analysis</li><li>Report generation</li></ul>
-              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- The award. Facts from the three news reports listed below; photos from the team
+      <!-- The award. Facts from the news reports listed below; photos from the team
            (sources in README.md). New reports go at the top of .nemo-news. -->
       <section class="section nemo-award" id="award">
         <div class="container">
@@ -292,12 +192,12 @@
               <p class="eyebrow"><span class="eyebrow-rule"></span>AWARD &amp; NEWS</p>
               <h2>Best Application Scenario Award</h2>
             </div>
-            <p>Nemo, entered as FacadeFixer, won the Best Application Scenario Award, one of four Best Individual Awards at the Guangxin Cup · First Super Agent Competition (China · Guangzhou), which drew more than 300 teams from across China.</p>
+            <p>The team entered the inaugural Guangxin Cup Super Agent Competition in Guangzhou as FacadeFixer (筑安智巡). It reached the final ten and received the award for application scenarios on 1 December 2026.</p>
           </div>
 
           <div class="nemo-award-summary">
-            <p>Nemo is a conversational AI agent that connects virtual flight planning with on-site drone inspections. It uses drone imagery for 3D reconstruction, intelligent defect diagnosis and automated reporting.</p>
-            <p lang="zh">Nemo 是一款虚实协同的对话式建筑巡检智能体。它将虚拟航线规划与无人机现场巡检相结合，利用采集的影像完成三维重建、智能缺陷诊断和自动化报告生成。</p>
+            <p>At the competition, the team demonstrated how an inspector can request a seepage check, rehearse a route and review photos in the resulting report.</p>
+            <p lang="zh">团队以“筑安智巡 FacadeFixer”参赛，入选十强并获最具应用场景奖。巡检人员可以输入要检查的楼宇和问题，在三维模型中预演航线，并在报告中查看疑似缺陷及对应照片。</p>
           </div>
 
           <ol class="nemo-award-steps">
@@ -341,6 +241,10 @@
           <h3 class="nemo-news-title">In the news</h3>
           <ul class="nemo-news">
             <li>
+              <a href="https://www.gdghg.com/xwzx/gxyw/content/post_124599.html" lang="zh">“广新杯”首届超级智能体大赛在穗收官 <span aria-hidden="true">↗</span></a>
+              <p><span lang="zh">广新集团</span> · 3 Dec 2026 · The organiser lists FacadeFixer among the award recipients.</p>
+            </li>
+            <li>
               <a href="https://mp.weixin.qq.com/s/_s5koL9IU6iTF7HEJ-JFfQ" lang="zh">从赛场突围到产业扎根，“广新杯·首届超级智能体大赛”在穗收官 <span aria-hidden="true">↗</span></a>
               <p><span lang="zh">广州市发展和改革委员会</span> · 1 Dec 2026 · The final: FacadeFixer wins the Best Application Scenario Award.</p>
             </li>
@@ -358,7 +262,8 @@
 
       <section class="section section-tint" id="citation">
         <div class="container">
-          <p class="eyebrow"><span class="eyebrow-rule"></span>CITATION</p>
+          <h2>Related research</h2>
+          <p>DefectBench evaluates how multimodal models interpret building defects. The authors withdrew the earlier FacadeFixer preprint (arXiv:2603.20143) on 4 May 2026 after identifying a methodological error. <a href="https://arxiv.org/abs/2603.20143">Read the withdrawal notice</a>.</p>
           <div class="bibtex">
             <button class="copy" type="button" data-copy="#bibtex">Copy</button>
             <pre id="bibtex" tabindex="0"><code>@misc{zhong2026largemultimodalmodelsinspect,
@@ -376,6 +281,7 @@
   author={Hui Zhong and Yichun Gao and Luyan Liu and Xusen Guo and Zhaonian Kuang and Qiming Zhang and Xinhu Zheng},
   year={2026},
   eprint={2603.20143},
+  note={Withdrawn by the authors on 4 May 2026 due to a methodological error},
   archivePrefix={arXiv},
   primaryClass={cs.CV},
   url={https://arxiv.org/abs/2603.20143},
@@ -402,11 +308,7 @@
         </div>
       </section>
 
-      <ul class="nemo-page-note container">
-        <li>Nemo does not certify building safety.</li>
-        <li>Nemo is a working prototype that connects inspection photos, defect annotations and their locations.</li>
-        <li>Final assessments remain with qualified inspectors.</li>
-      </ul>
+      <p class="nemo-page-note container">Nemo prepares draft findings. A qualified building inspector makes the final assessment.</p>
     </main>
 
     <footer class="site-footer">
@@ -421,6 +323,6 @@
     </footer>
 
     <script src="assets/js/omega-page.js?v=2" defer></script>
-    <script src="assets/js/nemo-page.js?v=15" defer></script>
+    <script src="assets/js/nemo-page.js?v=16" defer></script>
   </body>
 </html>
