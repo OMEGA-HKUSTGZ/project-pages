@@ -1,8 +1,7 @@
-// Nemo page: the hero scene (a sentence in, a rehearsed drone inspection out) and the film's
-// chapter buttons.
+// Nemo page: hero scene, film chapters and competition photos.
 (() => {
   'use strict';
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg';
 
   /* ================= Hero scene ================= */
@@ -85,9 +84,9 @@
 
     // ---------- defects (on the wall, revealed by the scan) ----------
     const defects = [
-      { face: onB, u: 2.8, z: 7.7, name: 'Crack', side: 1 },
-      { face: onB, u: 1.0, z: 3.3, name: 'Water stain', side: 1 },
-      { face: onA, u: 1.6, z: 5.2, name: 'Spalling', side: -1 },
+      { face: onB, u: 2.8, z: 7.7, name: 'Water seepage', side: 1 },
+      { face: onB, u: 1.0, z: 3.3, name: 'Water seepage', side: 1 },
+      { face: onA, u: 1.6, z: 5.2, name: 'Water seepage', side: -1 },
     ].map((d) => {
       const g = el('g', { class: 'nm-defect' });
       const [x, y] = P(...d.face(d.u, d.z));
@@ -230,11 +229,11 @@
       fly(total, false);
       step(5);
       reply.classList.add('is-done');
-      say('Rehearsal done. 3 suspected defects, report ready.');
+      say('Rehearsal done. Suspected water seepage marked, report ready.');
       findings.forEach((li) => li.classList.add('is-on'));
     };
 
-    if (reduced) {
+    if (reducedMotion.matches) {
       finish();
       return;
     }
@@ -248,7 +247,7 @@
       } else typed.textContent = prompt;
       send.classList.toggle('is-pressed', t > T.type && t < T.type + 260);
 
-      if (t >= T.send && t < T.history) { step(0); say('Got it: Mirador Mansion, water leaks.'); }
+      if (t >= T.send && t < T.history) { step(0); say('Got it: Mirador Mansion, water seepage.'); }
       if (t >= T.history && t < T.route) { step(1); svg.classList.add('is-lit'); say('Reading the building’s past inspection photos…'); }
       if (t >= T.route && t < T.fly) {
         step(2);
@@ -268,7 +267,7 @@
       if (t >= T.report && t < T.hold) {
         step(4);
         reply.classList.add('is-done');
-        say('Rehearsal done. 3 suspected defects, report ready.');
+        say('Rehearsal done. Suspected water seepage marked, report ready.');
         findings.forEach((li, i) => li.classList.toggle('is-on', t > T.report + 250 + i * 220));
       }
       if (t >= T.hold) svg.classList.add('is-fading');
@@ -328,12 +327,12 @@
     });
   }
 
-  /* ================= Award photos: a swipeable slider ================= */
+  /* ================= Award photo slideshow ================= */
   const carousel = document.querySelector('.nemo-carousel');
   if (carousel) {
     const track = carousel.querySelector('.nemo-track');
     const slides = [...track.children];
-    const [prev, next] = carousel.querySelectorAll('.nemo-carousel-btn');
+    const [prev, next] = carousel.querySelectorAll('button[data-dir]');
     const count = carousel.querySelector('.nemo-carousel-count');
     const dots = slides.map((slide, i) => {
       const li = document.createElement('li');
@@ -345,40 +344,82 @@
       carousel.querySelector('.nemo-dots').append(li);
       return dot;
     });
-    let current = -1;
-    const go = (i) => {
-      const target = Math.max(0, Math.min(slides.length - 1, i));
-      track.scrollTo({ left: slides[target].offsetLeft - track.offsetLeft });
+
+    // The adjacent photos remain visible as the strip crosses either end.
+    const copyPhoto = (slide) => {
+      const copy = slide.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      return copy;
     };
+    track.prepend(...slides.slice(-2).map(copyPhoto));
+    track.append(...slides.slice(0, 2).map(copyPhoto));
+
+    const msPerPhoto = 4000;
+    let step = 0;
+    let firstCenter = 0;
+    let current = -1;
+    let inView = false;
+    let touching = false;
+    let timer;
     const update = () => {
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      let i = atEnd ? slides.length - 1 : 0;
-      if (!atEnd) {
-        let best = Infinity;
-        slides.forEach((slide, k) => {
-          const d = Math.abs(slide.offsetLeft - track.offsetLeft - track.scrollLeft);
-          if (d < best) (best = d), (i = k);
-        });
-      }
+      if (!step) return;
+      const nearest = Math.round((track.scrollLeft - firstCenter) / step);
+      const i = (nearest + slides.length) % slides.length;
       if (i === current) return;
       current = i;
-      slides.forEach((slide, k) => slide.classList.toggle('is-current', k === i));
       dots.forEach((dot, k) => dot.setAttribute('aria-current', String(k === i)));
-      prev.disabled = i === 0;
-      next.disabled = i === slides.length - 1;
       count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    };
+    const scheduleNext = () => {
+      clearTimeout(timer);
+      if (!inView || document.hidden || touching || reducedMotion.matches || !step || slides.length < 2) return;
+      timer = setTimeout(() => go(current + 1), msPerPhoto);
+    };
+    const go = (i) => {
+      scheduleNext();
+      track.scrollTo({ left: firstCenter + i * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     };
     prev.addEventListener('click', () => go(current - 1));
     next.addEventListener('click', () => go(current + 1));
-    track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        go(current + (e.key === 'ArrowRight' ? 1 : -1));
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        go(current + (event.key === 'ArrowRight' ? 1 : -1));
       }
     });
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    const handleTouch = (event) => {
+      touching = event.touches.length > 0;
+      scheduleNext();
+    };
+    track.addEventListener('touchstart', handleTouch, { passive: true });
+    track.addEventListener('touchend', handleTouch);
+    track.addEventListener('touchcancel', handleTouch);
+    track.addEventListener('scroll', () => {
+      update();
+      clearTimeout(timer);
+      // Once a swipe or transition settles on a copy, return to its identical original.
+      timer = setTimeout(() => {
+        const center = firstCenter + current * step;
+        if (!touching && Math.abs(track.scrollLeft - center) > step / 2) track.scrollLeft = center;
+        scheduleNext();
+      }, 80);
+    }, { passive: true });
+
+    new ResizeObserver(([entry]) => {
+      const first = slides[0].getBoundingClientRect();
+      step = first.left - slides[0].previousElementSibling.getBoundingClientRect().left;
+      const firstLeft = first.left - track.firstElementChild.getBoundingClientRect().left;
+      firstCenter = firstLeft - (entry.contentRect.width - first.width) / 2;
+      track.scrollLeft = firstCenter + Math.max(0, current) * step;
+      update();
+      scheduleNext();
+    }).observe(track);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.25;
+      scheduleNext();
+    }, { threshold: 0.25 }).observe(track);
+    document.addEventListener('visibilitychange', scheduleNext);
+    reducedMotion.addEventListener('change', scheduleNext);
   }
 
   /* ================= Only one clip plays at a time ================= */
