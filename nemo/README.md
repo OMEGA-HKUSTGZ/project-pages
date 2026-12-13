@@ -50,6 +50,7 @@ In `case-photos.mp4` the street address and the photo coordinates are blurred in
 ## Text, award and related research
 
 - The names and affiliations follow the list supplied by the team. The English project name for the page is Nemo. The competition entry used FacadeFixer.
+- The award name follows the organiser’s announcement and the stage screen at the ceremony: 最佳单项奖 (Best Individual Award), in the 最具应用场景 (Best Application Scenario) category. The certificate photo shows the top-100 certificates from an earlier round, not the award certificate.
 - The award and competition dates are drawn from the reports linked in the page and the [organiser’s account of the final](https://www.gdghg.com/xwzx/gxyw/content/post_124599.html).
 - The top paper link is [DefectBench](https://arxiv.org/abs/2603.20148), a related benchmark. The related-work citations include [SkyVLN](https://arxiv.org/abs/2507.06564) and [UniT](https://arxiv.org/abs/2605.21131). The withdrawn FacadeFixer preprint (arXiv:2603.20143) is not cited on the page, at the team’s request.
 
