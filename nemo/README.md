@@ -9,13 +9,13 @@ The original case edits and team photographs were supplied in [PR #3](https://gi
 | Page asset | Source | What the visitor sees |
 | --- | --- | --- |
 | `case-mirador.mp4` and poster | `美丽都大厦剪辑版.mp4`, poster at 8.4 s | 28 s of the Nemo interface. The inspector requests a seepage check, reviews the simulated route, then views findings and a draft report. |
-| `case-photos.mp4` and poster | `上传照片生成报告剪辑版.mp4`, poster at 11.6 s | 13 s of the interface showing photo-folder selection, processing and the resulting report. The building address is blurred wherever it appears. |
+| `case-photos.mp4` and poster | `上传照片生成报告剪辑版.mp4`, poster at 11.6 s | 13 s of the interface showing photo-folder selection, processing and the resulting report. The building address is masked wherever it appears. |
 | `case-qifu.mp4` and poster | `祈富楼剪辑版.mp4`, poster at 15.5 s | 31 s of route planning and virtual flight in the narrow gap at Kei Fu Building. |
 | `teaser.jpg` | Mirador Mansion recording at 11.7 s, cropped to 1200 × 630 | Social preview of the route. The original map attribution is visible in the image. |
 | `award-*.jpg` | Competition photos taken by the Guangxin Cup organiser, December 2026; the team members shown agreed to their public use | Ceremony, team, pitch, live demo and certificates. |
 | Hero animation | Project-page illustration in `assets/js/nemo-page.js` | The building, route and three example findings illustrate the sequence on screen. |
 
-The [review thread](https://github.com/OMEGA-HKUSTGZ/project-pages/pull/3) is the record for the two project leads’ confirmation of the public text, recordings, visible map imagery, inspection photos and report excerpts, and the credit line for those materials. The original submission identifies the files but leaves the recording and footage credits open. Record the confirmed wording here before official publication. The original promotional film, `1209(1).mp4`, includes city footage and AI-generated scenes. It remains in the original submission pending confirmation of its sources, public-use permission and credits.
+The [review thread](https://github.com/OMEGA-HKUSTGZ/project-pages/pull/3) is the record for the two project leads’ confirmation of the public text, recordings, visible map imagery, inspection photos and report excerpts, and the credit line for those materials. The table below records the confirmed credits. The original promotional film, `1209(1).mp4`, includes city footage and AI-generated scenes. It remains in the original submission pending confirmation of its sources, public-use permission and credits.
 
 ### Credits confirmed by the team
 
@@ -27,9 +27,9 @@ The [review thread](https://github.com/OMEGA-HKUSTGZ/project-pages/pull/3) is th
 | Stand-in defect photos | [DefectBench `data_sample`](https://github.com/Whitneyyyyy/DefectBench/tree/main/data_sample), research use (see below) | Yes, as research material | Defect photos shown in the recordings: sample images from the DefectBench benchmark |
 | `award-*.jpg` | Taken by the Guangxin Cup organiser | Yes, with the team members’ permission | Award photos: Guangxin Cup organiser |
 
-The partner's photos appeared in the report pages of all three clips and in the side-panel thumbnail of `case-mirador.mp4` and `case-qifu.mp4`. Each frame was patched from the 1080p edits in commit d99aac5: the original photos were located frame by frame, including while the report scrolls, and covered with the images below. Detection boxes were redrawn on the "detection result" copies in the category colours. The clips were then re-encoded at 720p with the existing audio.
+The partner's photos appeared in the report pages of all three clips and in the side-panel thumbnail of `case-mirador.mp4` and `case-qifu.mp4`. Each frame was patched from the 1080p edits in commit d99aac5: the original photos were located frame by frame, including while the report scrolls, and covered with the images below. Detection boxes were redrawn on the "detection result" copies in the category colours. The public edits include the final address masks from 1b1ba24. They were encoded for web playback at 1280 × 720, 30 fps (H.264, CRF 24, slow preset, fast start) with the existing AAC tracks and WebVTT captions unchanged.
 
-Each stand-in matches the defect category shown in the report, and the detection boxes follow the DefectBench annotation for that image.
+The table identifies each replacement image and notes where a category or box differs from the benchmark annotations.
 
 | Where it appears | Category in the recording | DefectBench sample | Annotated defect used |
 | --- | --- | --- | --- |
