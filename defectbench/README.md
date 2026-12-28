@@ -5,7 +5,8 @@ Structural Pathology Reasoning** (DefectBench), in the OMEGA Lab style.
 
 - Paper: <https://arxiv.org/abs/2603.20148>
 - Code: <https://github.com/Whitneyyyyy/DefectBench>
-- Page: <https://omega-hkustgz.github.io/projects/defectbench/> (live once the lab site lists it)
+- [50-image sample](https://github.com/Whitneyyyyy/DefectBench/tree/main/data_sample) and [dataset guide](https://github.com/Whitneyyyyy/DefectBench/blob/main/DATASET.md)
+- Page: <https://omega-hkustgz.github.io/projects/defectbench/>
 
 ## Working on the page
 
